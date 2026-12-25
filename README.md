@@ -2,6 +2,24 @@
 
 本仓库给出 OEIS [A131178](https://oeis.org/A131178) 上 Sergei N. Gladkovskii 于 2013-11-19 提出的连分数猜想的完整证明，并用 Lean 4 内核逐步检查。主定理对所有 `n` 成立，不是只核对前几项。
 
+## 最初来源
+
+这个问题的最初公开来源是 OEIS 条目 [A131178](https://oeis.org/A131178)。
+
+- 序列本身由 Wenjin Woan 于 2007-10-31 提交到 OEIS。条目名称是：Non-plane increasing unary binary (0-1-2) trees where the nodes of outdegree 1 come in 2 colors.
+- 本仓库所证明的猜想，是 Sergei N. Gladkovskii 于 2013-11-19 写在同一条目 FORMULA 栏中的一行，原文署名是 `Sergei N. Gladkovskii, Nov 19 2013`。原文如下：
+
+```
+G.f.: conjecture: T(0)/(1-2*x) -1,
+where T(k) = 1 - x^2*(k+1)*(k+2)
+  / (x^2*(k+1)*(k+2) - 2*(1-2*x*(k+1))*(1-2*x*(k+2))/Q(k+1) );
+(continued fraction).
+```
+
+同一条目里还有 Gladkovskii 更早写下的两条连分数，日期分别是 2013-09-24 和 2013-10-02。那两条给出的是 `1/Q(0)`，在 OEIS 上没有标成 conjecture。2013-11-30 的指数型生成函数连分数是另一条公式。本仓库处理的是 2013-11-19 这一条猜想。
+
+2016-11-23，Michael Somos 把该条目的偏置从 0 改成 1，使之与名称和例子一致。猜想原文是在改偏置之前写下的。
+
 序列从 `n = 1` 起为
 
 ```
